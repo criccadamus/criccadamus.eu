@@ -58,18 +58,12 @@ const policyRules: DummyRuleMap = {
 // Rules that fail when first turned on go here as `"<rule>": "off", // <findings>` until each
 // finding is fixed or disabled at its line with a reason. The map ends empty.
 const pendingRules: DummyRuleMap = {
-  "@typescript-eslint/array-type": "off", // 35
-  "import/consistent-type-specifier-style": "off", // 9
   "no-console": "off", // 3
-  "prefer-arrow-callback": "off", // 2
   "react/button-has-type": "off", // 3
   "react/no-unescaped-entities": "off", // 2
   "react/purity": "off", // 1
   "typescript/no-unsafe-type-assertion": "off", // 11
   "typescript/use-unknown-in-catch-callback-variable": "off", // 1
-  "unicorn/numeric-separators-style": "off", // 1
-  "unicorn/prefer-node-protocol": "off", // 1
-  "unicorn/text-encoding-identifier-case": "off", // 1
 };
 
 // The shared base for package configs. Packages spread it; `extends` would drop env and overrides.

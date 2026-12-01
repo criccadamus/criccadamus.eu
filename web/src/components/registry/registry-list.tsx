@@ -16,7 +16,7 @@ const noteIcons = {
   download: IconDownload,
 } as const;
 
-function AddonNotes({ notes }: { notes: AddonNote[] }) {
+function AddonNotes({ notes }: { notes: Array<AddonNote> }) {
   return (
     <div className="grid gap-3 border-l-2 border-border py-1 pl-4 text-sm">
       {notes.map((note) => {

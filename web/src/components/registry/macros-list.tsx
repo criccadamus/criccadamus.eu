@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { MacroCard } from "@/components/registry/macro-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { tabAccent } from "@/lib/utils";
-import { wowClassOrder, wowClasses, type WowClass } from "@/lib/wow-classes";
+import { wowClassOrder, wowClasses } from "@/lib/wow-classes";
+import type { WowClass } from "@/lib/wow-classes";
 
 interface Macro {
   name: string;
@@ -52,9 +53,11 @@ export function MacrosList() {
     });
   };
   // SAFETY: empty record is valid initial cache before any class loads
-  const [macrosByClass, setMacrosByClass] = useState<Record<WowClass, Macro[]>>(
+  const [macrosByClass, setMacrosByClass] = useState<
+    Record<WowClass, Array<Macro>>
+  >(
     // SAFETY: empty record is valid initial cache before any class loads; entries populated on demand
-    {} as Record<WowClass, Macro[]>,
+    {} as Record<WowClass, Array<Macro>>,
   );
   // SAFETY: empty record is valid initial cache before any class loads
   const [updatedAtByClass, setUpdatedAtByClass] = useState<
@@ -107,7 +110,10 @@ export function MacrosList() {
       }
     };
 
-    const applyClassState = (macros: Macro[], updatedAt: string | null) => {
+    const applyClassState = (
+      macros: Array<Macro>,
+      updatedAt: string | null,
+    ) => {
       if (!cancelled) {
         setMacrosByClass((prev) => ({ ...prev, [activeClass]: macros }));
         setUpdatedAtByClass((prev) => ({ ...prev, [activeClass]: updatedAt }));
@@ -133,7 +139,7 @@ export function MacrosList() {
 
         return {
           // SAFETY: cached JSON was previously stringified Macro[]; Array.isArray check passed, shape trusted from same app
-          macros: cachedMacros as Macro[],
+          macros: cachedMacros as Array<Macro>,
           updatedAt: localStorage.getItem(cacheUpdatedAtKey),
         };
       } catch {
@@ -141,7 +147,7 @@ export function MacrosList() {
       }
     };
 
-    const writeCache = (macros: Macro[], updatedAt: string | null) => {
+    const writeCache = (macros: Array<Macro>, updatedAt: string | null) => {
       try {
         localStorage.setItem(cacheKey, JSON.stringify(macros));
         localStorage.setItem(cacheTsKey, String(Date.now()));
@@ -161,7 +167,7 @@ export function MacrosList() {
           response.headers.get("last-modified");
         const data: unknown = await response.json();
         // SAFETY: response JSON is expected to be Macro[]; Array.isArray confirms array, elements validated by MacroCard rendering
-        const macros = Array.isArray(data) ? (data as Macro[]) : [];
+        const macros = Array.isArray(data) ? (data as Array<Macro>) : [];
         return { macros, updatedAt };
       } catch {
         return { macros: null, updatedAt: null };

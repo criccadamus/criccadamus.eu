@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { GIST_OWNER, getProfileGist } from "@/data/gists";
-import { allProfiles, type Profile } from "@/data/profiles";
+import { allProfiles } from "@/data/profiles";
+import type { Profile } from "@/data/profiles";
 import { fetchGistFile } from "@/lib/github";
 
 const registrySchemaUrl = "https://ui.shadcn.com/schema/registry-item.json";

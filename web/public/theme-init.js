@@ -10,11 +10,11 @@ function applyTheme(isDark) {
   const media = window.matchMedia("(prefers-color-scheme: dark)");
   applyTheme(media.matches);
   if (typeof media.addEventListener === "function") {
-    media.addEventListener("change", function (e) {
+    media.addEventListener("change", (e) => {
       applyTheme(e.matches);
     });
   } else if (typeof media.addListener === "function") {
-    media.addListener(function (e) {
+    media.addListener((e) => {
       applyTheme(e.matches);
     });
   }

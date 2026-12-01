@@ -22,8 +22,8 @@ export interface AddonNote {
 
 export interface AddonProfiles {
   addon: Addon;
-  notes?: AddonNote[];
-  profiles: Profile[];
+  notes?: Array<AddonNote>;
+  profiles: Array<Profile>;
 }
 
 export type Game = "wow" | "ffxiv";
@@ -35,7 +35,7 @@ export interface Edition {
   /** Underline colour of the game and version tabs. */
   accent: string;
   /** At least one addon: the first is the default tab. */
-  addons: [AddonProfiles, ...AddonProfiles[]];
+  addons: [AddonProfiles, ...Array<AddonProfiles>];
   hasMacros?: boolean;
 }
 
@@ -50,7 +50,7 @@ export const wowVersions = {
 } satisfies Record<WowVersion, { name: string }>;
 
 // At least one edition: the first is the default.
-export const editions: [Edition, ...Edition[]] = [
+export const editions: [Edition, ...Array<Edition>] = [
   {
     game: "wow",
     version: "retail",

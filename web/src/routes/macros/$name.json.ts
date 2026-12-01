@@ -16,7 +16,7 @@ type RouteCtx<TParams> = {
 };
 
 type CachedMacros = {
-  macros: unknown[];
+  macros: Array<unknown>;
   updatedAt?: string;
 };
 
@@ -24,7 +24,7 @@ function getEnvFromContext(context: AppRequestContext | undefined) {
   return context?.env;
 }
 
-function buildMacrosResponse(macros: unknown[], updatedAt?: string) {
+function buildMacrosResponse(macros: Array<unknown>, updatedAt?: string) {
   const headers = new Headers();
   headers.set("content-type", "application/json; charset=utf-8");
   headers.set("cache-control", "public, max-age=300");
@@ -56,7 +56,7 @@ function parseCachedMacros(cached: string) {
     const parsed: unknown = JSON.parse(cached);
     if (Array.isArray(parsed)) {
       // SAFETY: parsed is array from JSON; elements are unknown macros, validated by caller
-      return { macros: parsed as unknown[], updatedAt: undefined };
+      return { macros: parsed as Array<unknown>, updatedAt: undefined };
     }
   } catch {
     // ignore
@@ -106,7 +106,7 @@ async function fetchMacrosFromGist(
     const payload: unknown = JSON.parse(result.content);
     if (Array.isArray(payload)) {
       // SAFETY: payload is array validated via Array.isArray; elements are unknown macro objects
-      return { macros: payload as unknown[], updatedAt: result.updatedAt };
+      return { macros: payload as Array<unknown>, updatedAt: result.updatedAt };
     }
   } catch {
     // Fall through to the format error

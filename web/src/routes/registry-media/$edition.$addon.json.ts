@@ -46,7 +46,7 @@ export const Route = createFileRoute("/registry-media/$edition/$addon/json")({
           );
         }
 
-        const items: string[] = [];
+        const items: Array<string> = [];
         let cursor: string | undefined = undefined;
 
         try {

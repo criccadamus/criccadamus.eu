@@ -1,5 +1,6 @@
 import { IconCheck, IconCopy } from "@tabler/icons-react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState } from "react";
+import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { macroTokenColors } from "@/lib/macro-syntax";
@@ -11,7 +12,7 @@ interface MacroCardProps {
 }
 
 type TokenParseResult = {
-  nodes: ReactNode[];
+  nodes: Array<ReactNode>;
   consumed: number;
   keyIndex: number;
 };
@@ -20,7 +21,7 @@ function parseNextToken(remaining: string, keyIndex: number): TokenParseResult {
   const showtooltipMatch = remaining.match(/^(#showtooltip)(\s+.+)?$/);
   if (showtooltipMatch) {
     let nextIndex = keyIndex;
-    const nodes: ReactNode[] = [
+    const nodes: Array<ReactNode> = [
       <span key={nextIndex++} className={macroTokenColors.showtooltip}>
         {showtooltipMatch[1]}
       </span>,
@@ -38,7 +39,7 @@ function parseNextToken(remaining: string, keyIndex: number): TokenParseResult {
   const showcooldownMatch = remaining.match(/^(#showcooldown)(\s+.+)?$/);
   if (showcooldownMatch) {
     let nextIndex = keyIndex;
-    const nodes: ReactNode[] = [
+    const nodes: Array<ReactNode> = [
       <span key={nextIndex++} className={macroTokenColors.showcooldown}>
         {showcooldownMatch[1]}
       </span>,
@@ -122,7 +123,7 @@ function parseNextToken(remaining: string, keyIndex: number): TokenParseResult {
 }
 
 function renderMacroLine(line: string, lineIndex: number) {
-  const parts: ReactNode[] = [];
+  const parts: Array<ReactNode> = [];
   let remaining = line;
   let keyIndex = 0;
 
@@ -140,7 +141,7 @@ function renderMacroLine(line: string, lineIndex: number) {
   );
 }
 
-function highlightMacroSyntax(macro: string): ReactNode[] {
+function highlightMacroSyntax(macro: string): Array<ReactNode> {
   const lines = macro.split("\n");
 
   return lines.map((line, lineIndex) => renderMacroLine(line, lineIndex));

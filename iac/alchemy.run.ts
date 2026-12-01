@@ -48,7 +48,7 @@ export default Alchemy.Stack(
           id: "Default Multipart Abort Rule",
           enabled: true,
           abortMultipartUploadsTransition: {
-            condition: { type: "Age", maxAge: 604800 },
+            condition: { type: "Age", maxAge: 604_800 },
           },
         },
       ],

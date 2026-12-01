@@ -13,7 +13,7 @@ interface RegistryMediaCarouselProps {
 }
 
 interface RegistryMediaResponse {
-  items: string[];
+  items: Array<string>;
 }
 
 type MediaType = "image" | "video";
@@ -49,7 +49,7 @@ function mediaCacheKeys(addon: string) {
   return { items: base, ts: `${base}:ts` };
 }
 
-function readFreshMediaCache(addon: string): string[] | null {
+function readFreshMediaCache(addon: string): Array<string> | null {
   try {
     const keys = mediaCacheKeys(addon);
     const cached = localStorage.getItem(keys.items);
@@ -64,14 +64,14 @@ function readFreshMediaCache(addon: string): string[] | null {
     // SAFETY: localStorage content is untrusted text; parse to unknown before structural checks
     const parsed = JSON.parse(cached) as unknown;
     // SAFETY: cached value was previously stringified string[]; Array.isArray guards foreign garbage
-    return Array.isArray(parsed) ? (parsed as string[]) : null;
+    return Array.isArray(parsed) ? (parsed as Array<string>) : null;
   } catch {
     // Ignore localStorage errors and fall back to network
     return null;
   }
 }
 
-function writeMediaCache(addon: string, items: string[]) {
+function writeMediaCache(addon: string, items: Array<string>) {
   try {
     const keys = mediaCacheKeys(addon);
     localStorage.setItem(keys.items, JSON.stringify(items));
@@ -219,7 +219,7 @@ export function RegistryMediaCarousel({
   addon,
   accentColor,
 }: RegistryMediaCarouselProps) {
-  const [mediaKeys, setMediaKeys] = useState<string[] | null>(null);
+  const [mediaKeys, setMediaKeys] = useState<Array<string> | null>(null);
   const [showControls, setShowControls] = useState(true);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [shouldLoad, setShouldLoad] = useState(false);
@@ -287,7 +287,7 @@ export function RegistryMediaCarousel({
       .map((key) => parseMediaItem(key))
       .filter((item): item is RegistryMediaItem => Boolean(item));
 
-    const sortedItems: RegistryMediaItem[] = [];
+    const sortedItems: Array<RegistryMediaItem> = [];
     for (const item of parsedItems) {
       const insertAt = sortedItems.findIndex(
         (current) =>

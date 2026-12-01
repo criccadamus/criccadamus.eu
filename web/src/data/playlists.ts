@@ -16,7 +16,7 @@ function parseYouTubeUrl(url: string): ParsedYouTubeIds {
   return { videoId, playlistId };
 }
 
-export const playlistItems: PlaylistItem[] = [
+export const playlistItems: Array<PlaylistItem> = [
   {
     ...parseYouTubeUrl(
       "https://www.youtube.com/watch?v=BBxqw9r5FZU&list=PLoGa9G4mB1GhdBdQdwnrnyYZLdCrQENxo",

@@ -5,13 +5,8 @@ import { Header } from "@/components/layout/header";
 import { MacrosList } from "@/components/registry/macros-list";
 import { RegistryList } from "@/components/registry/registry-list";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import {
-  findEdition,
-  games,
-  wowVersions,
-  type Game,
-  type WowVersion,
-} from "@/data/profiles";
+import { findEdition, games, wowVersions } from "@/data/profiles";
+import type { Game, WowVersion } from "@/data/profiles";
 import { tabAccent } from "@/lib/utils";
 
 interface ProfilesSearch {
@@ -46,9 +41,9 @@ export const Route = createFileRoute("/profiles")({
 });
 
 // SAFETY: games is declared with exactly the Game keys
-const gameKeys = Object.keys(games) as Game[];
+const gameKeys = Object.keys(games) as Array<Game>;
 // SAFETY: wowVersions is declared with exactly the WowVersion keys
-const versionKeys = Object.keys(wowVersions) as WowVersion[];
+const versionKeys = Object.keys(wowVersions) as Array<WowVersion>;
 
 const fontLinkClass =
   "whitespace-nowrap font-mono text-foreground underline decoration-muted-foreground/60 decoration-dotted underline-offset-4 hover:decoration-foreground";

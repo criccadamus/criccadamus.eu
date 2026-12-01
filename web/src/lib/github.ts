@@ -37,7 +37,7 @@ async function fetchRaw(url: string) {
 
 async function fromApi(
   gist: GistApiResponse,
-  filenames: string[],
+  filenames: Array<string>,
 ): Promise<GistFileResult> {
   const filename = filenames.find((name) => gist.files?.[name]);
   const file = filename ? gist.files?.[filename] : undefined;
@@ -55,7 +55,7 @@ async function fromApi(
 
 async function fromRawCdn(
   gistId: string,
-  filenames: string[],
+  filenames: Array<string>,
 ): Promise<GistFileResult> {
   try {
     for (const filename of filenames) {
@@ -86,7 +86,7 @@ async function fromRawCdn(
  */
 export async function fetchGistFile(
   gistId: string,
-  filenames: string[],
+  filenames: Array<string>,
   tokenSecret: SecretsStoreSecret | undefined,
 ): Promise<GistFileResult> {
   // An unreadable secret degrades to anonymous calls instead of failing.
