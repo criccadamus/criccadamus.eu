@@ -6,7 +6,7 @@ import { adopt } from "alchemy/AdoptPolicy";
 import { retain } from "alchemy/RemovalPolicy";
 import * as Effect from "effect/Effect";
 
-const repositoryRoot = resolve(import.meta.dirname, "..");
+const webRoot = resolve(import.meta.dirname, "../web");
 
 // Physical names of the resources Wrangler created; Alchemy adopts them as-is.
 const workerName = "criccadamus-eu";
@@ -60,8 +60,8 @@ export default Alchemy.Stack(
 
     const site = yield* Cloudflare.Website.Vite("Site", {
       name: workerName,
-      rootDir: repositoryRoot,
-      main: resolve(repositoryRoot, "src/server-entry.ts"),
+      rootDir: webRoot,
+      main: resolve(webRoot, "src/server-entry.ts"),
       compatibility: { date: "2026-01-01", flags: ["nodejs_compat"] },
       observability: { enabled: false },
       workersDev: { enabled: false, previewsEnabled: true },

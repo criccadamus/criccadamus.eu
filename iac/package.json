@@ -3,9 +3,17 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "deploy": "alchemy deploy --stage production --yes",
-    "plan": "alchemy deploy --stage production --dry-run",
-    "typecheck": "tsc --noEmit"
+    "check": "bun run lint && bun run format:check && bun run typecheck",
+    "ci:deploy": "alchemy deploy --stage production --yes",
+    "deploy": "alchemy deploy --stage production",
+    "destroy": "alchemy destroy --stage production",
+    "fix": "bun run lint:fix && bun run format",
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --type-aware --type-check --report-unused-disable-directives-severity=error",
+    "lint:fix": "oxlint --type-aware --type-check --report-unused-disable-directives-severity=error --fix",
+    "plan": "alchemy plan --stage production",
+    "typecheck": "effect-tsgo tsrs --noEmit"
   },
   "dependencies": {
     "@alchemy.run/cloudflare": "2.0.0-beta.85",
@@ -17,8 +25,11 @@
     "effect": "4.1.2"
   },
   "devDependencies": {
-    "@cloudflare/workers-types": "5.20261106.1",
-    "bun-types": "1.4.4",
-    "typescript": "7.0.2"
+    "@cloudflare/workers-types": "catalog:types",
+    "@oxlint/plugins": "catalog:build",
+    "bun-types": "catalog:build",
+    "oxfmt": "catalog:build",
+    "oxlint": "catalog:build",
+    "tsrs": "catalog:build"
   }
 }
