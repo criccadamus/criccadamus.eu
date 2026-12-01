@@ -1,5 +1,6 @@
 <!-- machine-memory:start -->
 <!-- machine-memory:version 6 remote -->
+
 ## Project memory
 
 This repository keeps durable project knowledge in `machine-memory`, in a remote database shared by every checkout. Every database command takes `--remote`. `machine-memory help workflow` explains each step below in full.
@@ -16,3 +17,10 @@ This repository keeps durable project knowledge in `machine-memory`, in a remote
 
 Project preference: replace obsolete systems when practical; preserve backwards compatibility only when it is explicitly required.
 <!-- machine-memory:end -->
+
+## Commands
+
+- `bun run check` is the read-only gate: lint, format check, typecheck and `ts-standard`. It changes no files; `bun run fix` applies lint fixes and formatting. Run `fix`, then `check`, before committing.
+- The app lives in `web/` and the Alchemy stack in `iac/`. Root scripts fan out to both; add scripts to the package that owns them.
+- Keep the lint pending map in `oxlint.config.ts` empty: fix a finding, or disable it at its line with `// oxlint-disable-next-line <rule> -- <reason>`.
+- `bun run plan` and `bun run deploy` target the `production` stage, the only one.
