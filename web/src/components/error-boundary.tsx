@@ -29,7 +29,7 @@ function ErrorMessage({ message }: { message: string | null }) {
 export function ErrorBoundary({ error, reset }: ErrorBoundaryProps) {
   const errorMessage = error instanceof Error ? error.message : null;
   useEffect(() => {
-    // Log error to console for debugging
+    // oxlint-disable-next-line no-console -- the boundary hides the error, so log it for debugging
     console.error("Application Error:", error);
   }, [error]);
 
@@ -73,7 +73,7 @@ export function RouteErrorBoundary({ error, reset }: ErrorBoundaryProps) {
   const router = useRouter();
   const errorMessage = error instanceof Error ? error.message : null;
   useEffect(() => {
-    // Log error to console for debugging
+    // oxlint-disable-next-line no-console -- the boundary hides the error, so log it for debugging
     console.error("Route Error:", error);
   }, [error]);
 

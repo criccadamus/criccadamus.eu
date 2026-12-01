@@ -57,14 +57,7 @@ const policyRules: DummyRuleMap = {
 
 // Rules that fail when first turned on go here as `"<rule>": "off", // <findings>` until each
 // finding is fixed or disabled at its line with a reason. The map ends empty.
-const pendingRules: DummyRuleMap = {
-  "no-console": "off", // 3
-  "react/button-has-type": "off", // 3
-  "react/no-unescaped-entities": "off", // 2
-  "react/purity": "off", // 1
-  "typescript/no-unsafe-type-assertion": "off", // 11
-  "typescript/use-unknown-in-catch-callback-variable": "off", // 1
-};
+const pendingRules: DummyRuleMap = {};
 
 // The shared base for package configs. Packages spread it; `extends` would drop env and overrides.
 export const base = defineConfig({

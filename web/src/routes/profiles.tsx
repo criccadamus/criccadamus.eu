@@ -5,8 +5,13 @@ import { Header } from "@/components/layout/header";
 import { MacrosList } from "@/components/registry/macros-list";
 import { RegistryList } from "@/components/registry/registry-list";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { findEdition, games, wowVersions } from "@/data/profiles";
-import type { Game, WowVersion } from "@/data/profiles";
+import {
+  findEdition,
+  gameOrder,
+  games,
+  wowVersionOrder,
+  wowVersions,
+} from "@/data/profiles";
 import { tabAccent } from "@/lib/utils";
 
 interface ProfilesSearch {
@@ -39,11 +44,6 @@ export const Route = createFileRoute("/profiles")({
     ],
   }),
 });
-
-// SAFETY: games is declared with exactly the Game keys
-const gameKeys = Object.keys(games) as Array<Game>;
-// SAFETY: wowVersions is declared with exactly the WowVersion keys
-const versionKeys = Object.keys(wowVersions) as Array<WowVersion>;
 
 const fontLinkClass =
   "whitespace-nowrap font-mono text-foreground underline decoration-muted-foreground/60 decoration-dotted underline-offset-4 hover:decoration-foreground";
@@ -117,7 +117,7 @@ function ProfilesPage() {
             className="mt-6"
           >
             <TabsList variant="line">
-              {gameKeys.map((game) => (
+              {gameOrder.map((game) => (
                 <TabsTrigger
                   key={game}
                   value={game}
@@ -133,7 +133,7 @@ function ProfilesPage() {
           {edition.version && (
             <Tabs value={edition.version} onValueChange={selectVersion}>
               <TabsList variant="line" className="border-b-0">
-                {versionKeys.map((version) => (
+                {wowVersionOrder.map((version) => (
                   <TabsTrigger
                     key={version}
                     value={version}

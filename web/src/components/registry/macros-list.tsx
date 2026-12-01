@@ -23,6 +23,20 @@ function MacroCardSkeleton() {
   );
 }
 
+function isMacro(value: unknown): value is Macro {
+  return (
+    typeof value === "object" &&
+    value !== null &&
+    "name" in value &&
+    typeof value.name === "string" &&
+    "macro" in value &&
+    typeof value.macro === "string" &&
+    (!("spec" in value) ||
+      value.spec === undefined ||
+      typeof value.spec === "string")
+  );
+}
+
 function isWowClass(value: string): value is WowClass {
   return value in wowClasses;
 }
@@ -52,20 +66,13 @@ export function MacrosList() {
       resetScroll: false,
     });
   };
-  // SAFETY: empty record is valid initial cache before any class loads
+  // Filled per class as each one loads.
   const [macrosByClass, setMacrosByClass] = useState<
-    Record<WowClass, Array<Macro>>
-  >(
-    // SAFETY: empty record is valid initial cache before any class loads; entries populated on demand
-    {} as Record<WowClass, Array<Macro>>,
-  );
-  // SAFETY: empty record is valid initial cache before any class loads
+    Partial<Record<WowClass, Array<Macro>>>
+  >({});
   const [updatedAtByClass, setUpdatedAtByClass] = useState<
-    Record<WowClass, string | null>
-  >(
-    // SAFETY: empty record is valid initial cache before any class loads; entries populated on demand
-    {} as Record<WowClass, string | null>,
-  );
+    Partial<Record<WowClass, string | null>>
+  >({});
   const [isLoading, setIsLoading] = useState(false);
   const tabsRootRef = useRef<HTMLDivElement>(null);
 
@@ -133,13 +140,12 @@ export function MacrosList() {
         }
 
         const cachedMacros: unknown = JSON.parse(cached);
-        if (!Array.isArray(cachedMacros)) {
+        if (!Array.isArray(cachedMacros) || !cachedMacros.every(isMacro)) {
           return null;
         }
 
         return {
-          // SAFETY: cached JSON was previously stringified Macro[]; Array.isArray check passed, shape trusted from same app
-          macros: cachedMacros as Array<Macro>,
+          macros: cachedMacros,
           updatedAt: localStorage.getItem(cacheUpdatedAtKey),
         };
       } catch {
@@ -166,8 +172,7 @@ export function MacrosList() {
           response.headers.get("x-last-updated") ??
           response.headers.get("last-modified");
         const data: unknown = await response.json();
-        // SAFETY: response JSON is expected to be Macro[]; Array.isArray confirms array, elements validated by MacroCard rendering
-        const macros = Array.isArray(data) ? (data as Array<Macro>) : [];
+        const macros = Array.isArray(data) && data.every(isMacro) ? data : [];
         return { macros, updatedAt };
       } catch {
         return { macros: null, updatedAt: null };

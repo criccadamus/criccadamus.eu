@@ -38,25 +38,26 @@ function buildMacrosResponse(macros: Array<unknown>, updatedAt?: string) {
   });
 }
 
-function parseCachedMacros(cached: string) {
-  try {
-    // SAFETY: cached JSON was stringified CachedMacros; shape validated via Array.isArray
-    const parsed = JSON.parse(cached) as CachedMacros;
-    if (Array.isArray(parsed?.macros)) {
-      return {
-        macros: parsed.macros,
-        updatedAt: parsed.updatedAt,
-      };
-    }
-  } catch {
-    // ignore
-  }
-
+function parseCachedMacros(cached: string): CachedMacros | null {
   try {
     const parsed: unknown = JSON.parse(cached);
+    // Older cache entries are a bare array of macros.
     if (Array.isArray(parsed)) {
-      // SAFETY: parsed is array from JSON; elements are unknown macros, validated by caller
-      return { macros: parsed as Array<unknown>, updatedAt: undefined };
+      return { macros: parsed, updatedAt: undefined };
+    }
+    if (
+      typeof parsed === "object" &&
+      parsed !== null &&
+      "macros" in parsed &&
+      Array.isArray(parsed.macros)
+    ) {
+      return {
+        macros: parsed.macros,
+        updatedAt:
+          "updatedAt" in parsed && typeof parsed.updatedAt === "string"
+            ? parsed.updatedAt
+            : undefined,
+      };
     }
   } catch {
     // ignore

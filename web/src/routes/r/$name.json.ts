@@ -72,9 +72,22 @@ function buildProfileResponse(
 
 function parseCachedProfile(cached: string): CachedProfile | null {
   try {
-    // SAFETY: KV value is written by the handler below as CachedProfile JSON; catch handles foreign garbage
-    const parsed = JSON.parse(cached) as CachedProfile;
-    return { content: parsed.content, updatedAt: parsed.updatedAt };
+    const parsed: unknown = JSON.parse(cached);
+    if (
+      typeof parsed !== "object" ||
+      parsed === null ||
+      !("content" in parsed) ||
+      typeof parsed.content !== "string"
+    ) {
+      return null;
+    }
+    return {
+      content: parsed.content,
+      updatedAt:
+        "updatedAt" in parsed && typeof parsed.updatedAt === "string"
+          ? parsed.updatedAt
+          : undefined,
+    };
   } catch {
     return null;
   }

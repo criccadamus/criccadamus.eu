@@ -61,10 +61,11 @@ function readFreshMediaCache(addon: string): Array<string> | null {
     ) {
       return null;
     }
-    // SAFETY: localStorage content is untrusted text; parse to unknown before structural checks
-    const parsed = JSON.parse(cached) as unknown;
-    // SAFETY: cached value was previously stringified string[]; Array.isArray guards foreign garbage
-    return Array.isArray(parsed) ? (parsed as Array<string>) : null;
+    const parsed: unknown = JSON.parse(cached);
+    return Array.isArray(parsed) &&
+      parsed.every((key) => typeof key === "string")
+      ? parsed
+      : null;
   } catch {
     // Ignore localStorage errors and fall back to network
     return null;
@@ -378,12 +379,13 @@ export function RegistryMediaCarousel({
         writeMediaCache(addon, items);
         return null;
       })
-      .catch((error) => {
+      .catch((error: unknown) => {
         if (!isActive || controller.signal.aborted) {
           return;
         }
         setHasError(true);
         setMediaKeys([]);
+        // oxlint-disable-next-line no-console -- keeps the failed fetch visible in the browser console
         console.error(error);
       });
 
@@ -465,6 +467,7 @@ export function RegistryMediaCarousel({
                 className="relative h-full min-w-full snap-start bg-black"
               >
                 <button
+                  type="button"
                   onClick={() => setZoomedItem(item)}
                   className="h-full w-full cursor-zoom-in"
                   aria-label={`View ${item.type} ${item.index} in full size`}
@@ -536,17 +539,15 @@ export function RegistryMediaCarousel({
               >
                 {mediaItems.map((item, index) => (
                   <button
+                    type="button"
                     key={item.key}
                     onClick={() => scrollToIndex(index)}
                     aria-label={`Go to media ${index + 1}`}
                     className="group relative h-2 w-2 rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-2"
-                    style={
-                      // SAFETY: CSS variable keys are known custom properties; values are derived from validated accentColor string
-                      {
-                        "--tw-ring-color": `${accentColor}80`,
-                        "--tw-ring-offset-color": `${accentColor}33`,
-                      } as React.CSSProperties
-                    }
+                    style={{
+                      "--tw-ring-color": `${accentColor}80`,
+                      "--tw-ring-offset-color": `${accentColor}33`,
+                    }}
                   >
                     {currentIndex === index && (
                       <div

@@ -26,8 +26,13 @@ export interface AddonProfiles {
   profiles: Array<Profile>;
 }
 
-export type Game = "wow" | "ffxiv";
-export type WowVersion = "retail" | "forever";
+/** Every game, in tab order. */
+export const gameOrder = ["wow", "ffxiv"] as const;
+export type Game = (typeof gameOrder)[number];
+
+/** Every WoW version, in tab order. */
+export const wowVersionOrder = ["retail", "forever"] as const;
+export type WowVersion = (typeof wowVersionOrder)[number];
 
 export interface Edition {
   game: Game;

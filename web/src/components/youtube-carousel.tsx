@@ -122,6 +122,7 @@ export function YouTubeCarousel() {
 
                 {/* Indicator button */}
                 <button
+                  type="button"
                   onClick={() => setCurrentIndex(index)}
                   className="group relative flex h-5 w-5 cursor-pointer items-center justify-center rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50 focus-visible:ring-offset-2 focus-visible:ring-offset-black/50"
                   aria-label={`Go to ${item.title}`}

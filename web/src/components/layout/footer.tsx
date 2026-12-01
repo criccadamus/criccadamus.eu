@@ -5,6 +5,7 @@
  * @returns Footer element with app metadata
  */
 export function Footer() {
+  // oxlint-disable-next-line react/purity -- shows the current year; reading the clock at render is intended
   const currentYear = new Date().getFullYear();
 
   return (
