@@ -32,6 +32,21 @@ export const Route = createRootRoute({
       },
     ],
     links: [
+      // The two font files that hold nearly every glyph on screen; see fonts.css.
+      {
+        rel: "preload",
+        href: "/fonts/PretendardVariable.subset.91.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
+      {
+        rel: "preload",
+        href: "/fonts/GoogleSansCode-latin.woff2",
+        as: "font",
+        type: "font/woff2",
+        crossOrigin: "anonymous",
+      },
       {
         rel: "stylesheet",
         href: appCss,

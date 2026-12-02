@@ -190,7 +190,25 @@ export function RegistryItemCard({
               }}
             >
               {copied ? <IconCheck /> : <IconCopy />}
-              {copied ? "Copied" : "Copy profile string"}
+              {/* Both labels share one cell, so the button keeps the wider one's width */}
+              <span className="grid justify-items-center">
+                <span
+                  className={cn(
+                    "col-start-1 row-start-1",
+                    copied && "invisible",
+                  )}
+                >
+                  Copy profile string
+                </span>
+                <span
+                  className={cn(
+                    "col-start-1 row-start-1",
+                    !copied && "invisible",
+                  )}
+                >
+                  Copied
+                </span>
+              </span>
             </Button>
             <code
               className="block truncate font-mono text-[0.6875rem] text-muted-foreground"

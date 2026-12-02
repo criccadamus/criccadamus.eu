@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 import { macroTokenColors } from "@/lib/macro-syntax";
+import { cn } from "@/lib/utils";
 
 interface MacroCardProps {
   name: string;
@@ -179,7 +180,19 @@ export function MacroCard({ name, spec, macro }: MacroCardProps) {
           }}
         >
           {copied ? <IconCheck /> : <IconCopy />}
-          {copied ? "Copied" : "Copy"}
+          {/* Both labels share one cell, so the button keeps the wider one's width */}
+          <span className="grid justify-items-center">
+            <span
+              className={cn("col-start-1 row-start-1", copied && "invisible")}
+            >
+              Copy
+            </span>
+            <span
+              className={cn("col-start-1 row-start-1", !copied && "invisible")}
+            >
+              Copied
+            </span>
+          </span>
         </Button>
       </div>
 
