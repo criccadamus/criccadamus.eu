@@ -34,5 +34,19 @@ export default defineConfig({
     preserveDuplicates: false,
     preserveWhitespace: false,
   },
-  ignorePatterns: ["web/src/routeTree.gen.ts", "bun.lock", "**/*.d.ts"],
+  ignorePatterns: [
+    "web/src/routeTree.gen.ts",
+    "bun.lock",
+    "**/*.d.ts",
+    // Paths that Workers Builds and the ci.yml `changes` filter skip. `check`
+    // must not read them, or a mistake in one fails the next unrelated build.
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "STANDARD.md",
+    ".agents/**",
+    ".zed/**",
+    ".vscode/**",
+    ".github/dependabot.yml",
+  ],
 });
